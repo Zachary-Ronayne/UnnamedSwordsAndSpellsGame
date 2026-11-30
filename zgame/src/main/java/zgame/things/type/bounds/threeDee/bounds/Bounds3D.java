@@ -12,6 +12,9 @@ import zgame.things.type.bounds.threeDee.shape.Shape3D;
 /** An object which has a bounds that can be defined in a 3D space */
 public interface Bounds3D extends Bounds<V3D>, Shape3D{
 	
+	/** @return The bottom center coordinate of this bounds */
+	V3D getBottomCenter();
+	
 	/** @return The maximum x coordinate of an axis aligned rectangular prism bounding box entirely containing this hitbox */
 	default double maxX(){
 		return this.getMaxPosition().getX();
@@ -69,11 +72,6 @@ public interface Bounds3D extends Bounds<V3D>, Shape3D{
 	/** @return The center z coordinate of this bounds */
 	default double centerZ(){
 		return this.getCenterPosition().getZ();
-	}
-	
-	default V3D getBottomCenter(){
-		var c = this.getCenterPosition();
-		return new V3D(c.getX(), this.minY(), c.getZ());
 	}
 	
 	/** @return A rectangle representing the full bounds which this {@link Bounds3D} takes up */

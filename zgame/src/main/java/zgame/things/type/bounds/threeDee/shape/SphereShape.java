@@ -23,12 +23,12 @@ public interface SphereShape extends Shape3D{
 	}
 	
 	@Override
-	default ShapedBounds3D atMinPosition(V3D minPos){
+	default ShapedBounds3D atPosition(V3D pos){
 		var s = this;
 		return new SphereBounds(){
 			@Override
-			public V3D getMinPosition(){
-				return minPos;
+			public V3D getCenterPosition(){
+				return pos;
 			}
 			
 			@Override

@@ -112,6 +112,16 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	}
 	
 	@Override
+	public V3D getCenterPosition(){
+		return V3D.EMPTY;
+	}
+	
+	@Override
+	public V3D getBottomCenter(){
+		return new V3D(0, -this.boundarySizes[DOWN.i()], 0);
+	}
+	
+	@Override
 	public V3D getDimensions(){
 		var min = this.getMinPosition();
 		var max = this.getMaxPosition();
@@ -734,7 +744,7 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	// TODO does it make sense to return a rectangle bounds? May need to make another shape that's an "inverse" rectangle, i.e. only colliding on the inside
 	@Override
 	public ShapedBounds3D asShapedBounds(){
-		return this.atMinPosition(this.getDimensions());
+		return this.atPosition(this.getBottomCenter());
 	}
 	
 	@Override
@@ -743,12 +753,12 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	}
 	
 	@Override
-	public ShapedBounds3D atMinPosition(V3D minPos){
+	public ShapedBounds3D atPosition(V3D pos){
 		final var t = this;
 		return new RectPrismBounds(){
 			@Override
-			public V3D getMinPosition(){
-				return t.getMinPosition();
+			public V3D getBottomCenter(){
+				return t.getBottomCenter();
 			}
 			
 			@Override

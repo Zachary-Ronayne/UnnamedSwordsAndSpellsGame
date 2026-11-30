@@ -13,7 +13,7 @@ public interface EmptyShape2D extends Shape2D{
 	}
 	
 	@Override
-	default ShapedBounds2D atMinPosition(V2D minPos){
-		return (EmptyBounds2D)() -> minPos;
+	default ShapedBounds2D atPosition(V2D pos){
+		return (EmptyBounds2D)() -> pos;
 	}
 }

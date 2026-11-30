@@ -10,9 +10,9 @@ public interface Shape<V extends ZVector<V>>{
 	
 	/**
 	 * Create a bounds from this shape at the given position
-	 * @param minPos The minimum position for the bounds
+	 * @param pos The position for the bounds
 	 * @return The bounds
 	 */
-	ShapedBounds<V> atMinPositionDimension(V minPos);
+	ShapedBounds<V> atPositionDimension(V pos);
 	
 }

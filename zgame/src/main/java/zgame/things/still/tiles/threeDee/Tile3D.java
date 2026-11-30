@@ -162,6 +162,22 @@ public class Tile3D extends Tile<V3D> implements Bounds3D{
 	}
 	
 	@Override
+	public V3D getMaxPosition(){
+		return this.getMinPosition().add(this.getDimensions());
+	}
+	
+	@Override
+	public V3D getCenterPosition(){
+		return this.getMinPosition().add(this.getDimensions().scale(0.5));
+	}
+	
+	@Override
+	public V3D getBottomCenter(){
+		var dims = this.getDimensions();
+		return this.getMinPosition().add(new V3D(dims.getWidth() * 0.5, 0, dims.getLength() * 0.5));
+	}
+	
+	@Override
 	public TileType<V3D> getBoundsType(){
 		return this.getType();
 	}
@@ -172,8 +188,8 @@ public class Tile3D extends Tile<V3D> implements Bounds3D{
 	}
 	
 	@Override
-	public ShapedBounds3D atMinPosition(V3D pos){
-		return (ShapedBounds3D)this.atMinPositionDimension(pos);
+	public ShapedBounds3D atPosition(V3D pos){
+		return (ShapedBounds3D)this.atPositionDimension(pos);
 	}
 	
 	@Override

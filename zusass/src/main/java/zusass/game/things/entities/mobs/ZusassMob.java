@@ -677,8 +677,7 @@ public abstract class ZusassMob extends MobilityEntity3D implements CylinderBoun
 	}
 	
 	@Override
-	public V3D getMinPosition(){
-		// TODO is this the correct value?
+	public V3D getBottomCenter(){
 		return this.getStatePosition();
 	}
 	

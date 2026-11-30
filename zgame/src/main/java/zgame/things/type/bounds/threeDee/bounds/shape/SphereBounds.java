@@ -1,10 +1,26 @@
 package zgame.things.type.bounds.threeDee.bounds.shape;
 
+import zgame.physics.V3D;
 import zgame.physics.collision.Collision3D;
 import zgame.physics.collision.ZCollision;
 import zgame.things.type.bounds.threeDee.shape.SphereShape;
 
 public non-sealed interface SphereBounds extends ShapedBounds3D, SphereShape{
+	
+	@Override
+	default V3D getMinPosition(){
+		return this.getCenterPosition().add(this.getDimensions().scale(-.5));
+	}
+	
+	@Override
+	default V3D getMaxPosition(){
+		return this.getCenterPosition().add(this.getDimensions().scale(.5));
+	}
+	
+	@Override
+	default V3D getBottomCenter(){
+		return this.getCenterPosition().add(new V3D(0, this.getHeight() * 0.5, 0));
+	}
 	
 	@Override
 	default boolean intersectsRect(RectPrismBounds bounds){

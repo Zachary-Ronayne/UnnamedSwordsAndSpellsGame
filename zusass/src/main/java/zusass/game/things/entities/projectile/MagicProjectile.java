@@ -61,9 +61,8 @@ public class MagicProjectile extends ProjectileThing3D implements SphereBounds{
 		this.removedSoundSource = new ManagedSoundSource(ZusassSounds.MAGIC_DAMAGE, this, 0.95, 1.05, 1);
 	}
 	
-	// TODO should this be inherent to entity thing?
 	@Override
-	public V3D getMinPosition(){
+	public V3D getCenterPosition(){
 		return this.getStatePosition();
 	}
 	

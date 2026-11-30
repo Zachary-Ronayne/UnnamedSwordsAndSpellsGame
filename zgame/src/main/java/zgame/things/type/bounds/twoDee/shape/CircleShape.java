@@ -11,12 +11,12 @@ public interface CircleShape extends Shape2D{
 	double getRadius();
 	
 	@Override
-	default ShapedBounds2D atMinPosition(V2D minPos){
+	default ShapedBounds2D atPosition(V2D pos){
 		final var c = this;
 		return new CircleBounds(){
 			@Override
-			public V2D getMinPosition(){
-				return minPos;
+			public V2D getCenterPosition(){
+				return pos;
 			}
 			
 			@Override

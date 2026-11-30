@@ -8,12 +8,12 @@ import zgame.things.type.bounds.twoDee.bounds.shape.ShapedBounds2D;
 public interface RectangleShape extends Shape2D{
 	
 	@Override
-	default ShapedBounds2D atMinPosition(V2D minPos){
+	default ShapedBounds2D atPosition(V2D pos){
 		final var rect = this;
 		return new RectangleBounds(){
 			@Override
 			public V2D getMinPosition(){
-				return minPos;
+				return pos;
 			}
 			
 			@Override

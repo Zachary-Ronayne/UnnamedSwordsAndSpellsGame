@@ -80,9 +80,8 @@ public abstract class EntityState<V extends ZVector<V>> extends GameThingState{
 	// TODO consider if this should be a variable like this, or a method like it was with entities
 	private final double clampVelocity;
 	
-	// TODO should this be a min position?
 	// TODO probably avoid having to recompute all vector values every time for position, for now just using a simple vector
-	/** Current game position of this */
+	/** Current game position of this entity relative to its bounds */
 	private V position;
 	/** All updates to apply to the position */
 	private final VectorUpdateList<V> positionUpdates;

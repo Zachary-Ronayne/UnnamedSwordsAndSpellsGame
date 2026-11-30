@@ -13,7 +13,7 @@ public interface EmptyShape3D extends Shape3D{
 	}
 	
 	@Override
-	default ShapedBounds3D atMinPosition(V3D minPos){
-		return (EmptyBounds3D)() -> minPos;
+	default ShapedBounds3D atPosition(V3D pos){
+		return (EmptyBounds3D)() -> pos;
 	}
 }

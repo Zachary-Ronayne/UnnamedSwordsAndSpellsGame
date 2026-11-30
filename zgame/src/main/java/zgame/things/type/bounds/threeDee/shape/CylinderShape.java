@@ -26,12 +26,12 @@ public interface CylinderShape extends Shape3D{
 	}
 	
 	@Override
-	default ShapedBounds3D atMinPosition(V3D minPos){
+	default ShapedBounds3D atPosition(V3D pos){
 		var c = this;
 		return new CylinderBounds(){
 			@Override
-			public V3D getMinPosition(){
-				return minPos;
+			public V3D getBottomCenter(){
+				return pos;
 			}
 			
 			@Override

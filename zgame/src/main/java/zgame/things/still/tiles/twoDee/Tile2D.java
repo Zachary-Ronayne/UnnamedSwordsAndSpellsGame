@@ -130,6 +130,16 @@ public class Tile2D extends Tile<V2D> implements Bounds2D{
 		return new V2D(this.x, this.y).add(this.getFrontType().getShapeOffset());
 	}
 	
+	@Override
+	public V2D getMaxPosition(){
+		return this.getMinPosition().add(this.getDimensions());
+	}
+	
+	@Override
+	public V2D getCenterPosition(){
+		return this.getMinPosition().add(this.getDimensions().scale(0.5));
+	}
+	
 	// Dimensions will come from the front type shape
 	@Override
 	public TileType<V2D> getBoundsType(){
@@ -142,8 +152,8 @@ public class Tile2D extends Tile<V2D> implements Bounds2D{
 	}
 	
 	@Override
-	public ShapedBounds2D atMinPosition(V2D pos){
-		return (ShapedBounds2D)this.atMinPositionDimension(pos);
+	public ShapedBounds2D atPosition(V2D pos){
+		return (ShapedBounds2D)this.atPositionDimension(pos);
 	}
 	
 	@Override

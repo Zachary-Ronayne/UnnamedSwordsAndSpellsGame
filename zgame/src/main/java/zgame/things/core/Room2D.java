@@ -253,6 +253,11 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 	}
 	
 	@Override
+	public V2D getCenterPosition(){
+		return this.getMinPosition().add(this.getDimensions().scale(0.5));
+	}
+	
+	@Override
 	public V2D getDimensions(){
 		return new V2D(this.getWidth(), this.getHeight());
 	}
@@ -509,7 +514,7 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 	// TODO does it make sense to return a rectangle bounds? May need to make another shape that's an "inverse" rectangle, i.e. only colliding on the inside
 	@Override
 	public ShapedBounds2D asShapedBounds(){
-		return this.atMinPosition(new V2D(this.getWidth(), this.getHeight()));
+		return this.atPosition(new V2D(this.getWidth(), this.getHeight()));
 	}
 	
 	@Override
@@ -518,12 +523,12 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 	}
 	
 	@Override
-	public ShapedBounds2D atMinPosition(V2D minPos){
+	public ShapedBounds2D atPosition(V2D pos){
 		final var t = this;
 		return new RectangleBounds(){
 			@Override
 			public V2D getMinPosition(){
-				return minPos;
+				return pos;
 			}
 			
 			@Override

@@ -11,6 +11,16 @@ import zgame.things.type.bounds.twoDee.shape.CircleShape;
 public non-sealed interface CircleBounds extends ShapedBounds2D, CircleShape{
 	
 	@Override
+	default V2D getMinPosition(){
+		return this.getCenterPosition().add(this.getDimensions().scale(-0.5));
+	}
+	
+	@Override
+	default V2D getMaxPosition(){
+		return this.getCenterPosition().add(this.getDimensions().scale(0.5));
+	}
+	
+	@Override
 	default V2D getDimensions(){
 		var d = this.getRadius();
 		return new V2D(d, d);

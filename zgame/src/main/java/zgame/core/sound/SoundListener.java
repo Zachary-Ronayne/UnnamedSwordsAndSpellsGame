@@ -73,7 +73,7 @@ public class SoundListener extends SoundLocation implements EmptyBounds3D{
 	}
 	
 	@Override
-	public V3D getMinPosition(){
+	public V3D getCenterPosition(){
 		return new V3D(this.getX(), this.getY(), this.getZ());
 	}
 }

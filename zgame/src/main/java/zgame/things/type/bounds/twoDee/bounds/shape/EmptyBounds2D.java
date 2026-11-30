@@ -13,13 +13,12 @@ public non-sealed interface EmptyBounds2D extends ShapedBounds2D, EmptyShape2D{
 	
 	// No dimension, all positions are the same
 	@Override
-	default V2D getMaxPosition(){
-		return this.getMinPosition();
+	default V2D getMinPosition(){
+		return this.getCenterPosition();
 	}
-	
 	@Override
-	default V2D getCenterPosition(){
-		return this.getMinPosition();
+	default V2D getMaxPosition(){
+		return this.getCenterPosition();
 	}
 	
 	// No bounds, no intersection with anything
@@ -63,7 +62,7 @@ public non-sealed interface EmptyBounds2D extends ShapedBounds2D, EmptyShape2D{
 	}
 	
 	@Override
-	default ShapedBounds<V2D> atMinPositionDimension(V2D minPos){
-		return (EmptyBounds2D)() -> minPos;
+	default ShapedBounds<V2D> atPositionDimension(V2D pos){
+		return (EmptyBounds2D)() -> pos;
 	}
 }

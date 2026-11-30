@@ -1,12 +1,23 @@
 package zgame.things.type.bounds.twoDee.bounds.shape;
 
 import zgame.core.utils.ZMath;
+import zgame.physics.V2D;
 import zgame.physics.collision.Collision2D;
 import zgame.physics.collision.ZCollision;
 import zgame.things.type.bounds.twoDee.shape.RectangleShape;
 
 /** An axis aligned rectangle */
 public non-sealed interface RectangleBounds extends ShapedBounds2D, RectangleShape{
+	
+	@Override
+	default V2D getMaxPosition(){
+		return this.getMinPosition().add(this.getDimensions());
+	}
+	
+	@Override
+	default V2D getCenterPosition(){
+		return this.getMinPosition().add(this.getDimensions().scale(0.5));
+	}
 	
 	default boolean intersectsRect(RectangleBounds bounds){
 		return this.getRectBounds().intersects(bounds.getRectBounds());

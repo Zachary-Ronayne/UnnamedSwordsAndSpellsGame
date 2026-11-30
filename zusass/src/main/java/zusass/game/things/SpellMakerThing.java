@@ -38,8 +38,8 @@ public class SpellMakerThing extends StaticThing<V3D> implements ZThingClickDete
 	private double timeSinceAmbient;
 	/** The amount of time, in seconds, to wait before playing the next ambient sound */
 	private double ambientTimeWait;
-	/** The minimum positing this thing is at */
-	private final V3D minPosition;
+	/** The bottom center position this thing is at */
+	private final V3D position;
 	
 	/**
 	 * Make a spell maker at the given position
@@ -48,8 +48,7 @@ public class SpellMakerThing extends StaticThing<V3D> implements ZThingClickDete
 	public SpellMakerThing(double x, double y, double z){
 		super();
 		
-		var dims = this.getDimensions();
-		this.minPosition = new V3D(x - dims.getWidth() * 0.5, y, z - dims.getLength() * 0.5);
+		this.position = new V3D(x, y, z);
 		
 		this.uuid = UUID.randomUUID().toString();
 		
@@ -108,8 +107,8 @@ public class SpellMakerThing extends StaticThing<V3D> implements ZThingClickDete
 	}
 	
 	@Override
-	public V3D getMinPosition(){
-		return this.minPosition;
+	public V3D getBottomCenter(){
+		return this.position;
 	}
 	
 	@Override

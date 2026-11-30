@@ -480,7 +480,8 @@ public abstract class EntityThing<V extends ZVector<V>> extends GameThing implem
 	public double getWallTime(){
 		return this.entityStateCurrent().getWallTime();
 	}
-	// TODO should this be a min position?
+	
+	/** @return The position that this thing is currently at, based on its bounds */
 	public V getStatePosition(){
 		return this.entityStateCurrent().getPosition();
 	}

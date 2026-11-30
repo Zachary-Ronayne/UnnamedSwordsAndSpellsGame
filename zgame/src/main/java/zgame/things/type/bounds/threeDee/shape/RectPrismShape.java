@@ -12,12 +12,12 @@ public interface RectPrismShape extends Shape3D{
 	boolean[] getCollisionFaces();
 	
 	@Override
-	default ShapedBounds3D atMinPosition(V3D minPos){
+	default ShapedBounds3D atPosition(V3D pos){
 		final var r = this;
 		return new RectPrismBounds(){
 			@Override
-			public V3D getMinPosition(){
-				return minPos;
+			public V3D getBottomCenter(){
+				return pos;
 			}
 			
 			@Override

@@ -53,9 +53,8 @@ public class Door3D extends Door<V3D> implements RectPrismClickable, RectPrismBo
 	 */
 	public void onRoomAdd(Room3D to){}
 	
-	// TODO is this the correct value?
 	@Override
-	public V3D getMinPosition(){
+	public V3D getBottomCenter(){
 		return this.doorPos;
 	}
 	

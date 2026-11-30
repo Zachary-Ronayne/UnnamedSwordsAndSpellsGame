@@ -9,14 +9,14 @@ import zgame.things.type.bounds.threeDee.bounds.shape.ShapedBounds3D;
 public interface Shape3D extends Shape<V3D>{
 	
 	@Override
-	default ShapedBounds<V3D> atMinPositionDimension(V3D minPos){
-		return this.atMinPosition(minPos);
+	default ShapedBounds<V3D> atPositionDimension(V3D pos){
+		return this.atPosition(pos);
 	}
 	
 	/**
 	 * Create a 3D bounds from this shape at the given position
-	 * @param minPos The minimum position for the bounds
+	 * @param pos The position for the bounds
 	 * @return The bounds
 	 */
-	ShapedBounds3D atMinPosition(V3D minPos);
+	ShapedBounds3D atPosition(V3D pos);
 }

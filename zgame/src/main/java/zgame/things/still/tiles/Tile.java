@@ -20,17 +20,17 @@ public abstract class Tile<V extends ZVector<V>> extends GameThing implements Bo
 	
 	@Override
 	public boolean intersectsDimensions(Bounds<V> bounds){
-		return this.atMinPositionDimension(this.getMinPosition()).intersectsDimensions(bounds);
+		return this.atPositionDimension(this.getMinPosition()).intersectsDimensions(bounds);
 	}
 	
 	@Override
-	public ShapedBounds<V> atMinPositionDimension(V pos){
-		return this.getBoundsType().atMinPositionDimension(pos);
+	public ShapedBounds<V> atPositionDimension(V pos){
+		return this.getBoundsType().atPositionDimension(pos);
 	}
 	
 	@Override
 	public ShapedBounds<V> asShapedBoundsDimension(){
-		return this.atMinPositionDimension(this.getDimensions());
+		return this.atPositionDimension(this.getDimensions());
 	}
 	
 	@Override

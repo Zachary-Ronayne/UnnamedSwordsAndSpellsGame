@@ -13,13 +13,16 @@ public non-sealed interface EmptyBounds3D extends ShapedBounds3D, EmptyShape3D{
 	
 	// No dimension, all positions are the same
 	@Override
-	default V3D getMaxPosition(){
-		return this.getMinPosition();
+	default V3D getMinPosition(){
+		return this.getCenterPosition();
 	}
-	
 	@Override
-	default V3D getCenterPosition(){
-		return this.getMinPosition();
+	default V3D getMaxPosition(){
+		return this.getCenterPosition();
+	}
+	@Override
+	default V3D getBottomCenter(){
+		return this.getCenterPosition();
 	}
 	
 	// Mo bounds, no intersection with anything
@@ -80,7 +83,7 @@ public non-sealed interface EmptyBounds3D extends ShapedBounds3D, EmptyShape3D{
 	}
 	
 	@Override
-	default ShapedBounds<V3D> atMinPositionDimension(V3D minPos){
-		return (EmptyBounds3D)() -> minPos;
+	default ShapedBounds<V3D> atPositionDimension(V3D pos){
+		return (EmptyBounds3D)() -> pos;
 	}
 }
