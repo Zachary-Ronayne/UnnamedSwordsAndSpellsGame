@@ -21,7 +21,7 @@ public class EmptyTile3D extends TileType3D implements EmptyShape3D{
 	}
 	
 	@Override
-	public boolean canCollide(Tile3D t, Direction3D face){
+	public boolean collides(Tile3D t, Direction3D face){
 		return false;
 	}
 	

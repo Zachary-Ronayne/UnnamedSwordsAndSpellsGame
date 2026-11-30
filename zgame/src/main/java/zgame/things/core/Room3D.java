@@ -6,6 +6,8 @@ import zgame.core.utils.NotNullList;
 import zgame.core.utils.ZMath;
 import zgame.physics.V3D;
 import zgame.physics.collision.Collision3D;
+import zgame.physics.collision.threeDee.CollisionFaces;
+import zgame.physics.collision.threeDee.CollisionFacesPer;
 import zgame.physics.material.Material;
 import zgame.physics.material.Materials;
 import zgame.things.ThingClickDetector3D;
@@ -30,8 +32,8 @@ import java.util.function.Supplier;
 /** A {@link Room} which is made of 3D tiles */
 public class Room3D extends Room<V3D> implements Bounds3D{
 	
-	/** An array of 6 elements representing which of the 6 boundary walls are enabled for collision */
-	private final boolean[] enabledBoundaries;
+	/** Object holding which faces this room should collide with, also which boundaries are enabled */
+	private final CollisionFacesPer collisionFaces;
 	
 	/** An array of 6 elements representing how far along each axis the boundary exists from the origin (0, 0, 0) */
 	private final double[] boundarySizes;
@@ -59,7 +61,7 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	 */
 	public Room3D(int tilesX, int tilesY, int tilesZ){
 		super();
-		this.enabledBoundaries = new boolean[6];
+		this.collisionFaces = new CollisionFacesPer();
 		this.initTiles(tilesX, tilesY, tilesZ, BaseTiles3D.AIR);
 		
 		this.setAllBoundaries(true);
@@ -149,7 +151,7 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	 * @param enabled true to enable the boundary, false to disable it
 	 */
 	public void setBoundary(Direction3D direction, boolean enabled){
-		this.enabledBoundaries[direction.i()] = enabled;
+		this.collisionFaces.set(direction, enabled);
 	}
 	
 	/**
@@ -157,7 +159,7 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	 * @return true if the boundary is enabled, false otherwise
 	 */
 	public boolean boundaryEnabled(Direction3D direction){
-		return this.enabledBoundaries[direction.i()];
+		return this.collisionFaces.collides(direction);
 	}
 	
 	/**
@@ -166,7 +168,7 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	 * @param enabled true to enabled, false to disable
 	 */
 	public void setAllBoundaries(boolean enabled){
-		Arrays.fill(this.enabledBoundaries, enabled);
+		this.collisionFaces.setAll(enabled);
 	}
 	
 	/**
@@ -591,14 +593,14 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 		
 		var collisionFaces = this.tiles[x][y][z].getCollisionFaces();
 		// Collision will be enabled if either the next tile would be out of bounds and the boundary is disabled, or if the adjacent tile is not already collideable
-		collisionFaces[EAST.i()] = x - 1 < 0 || !this.tiles[x - 1][y][z].canCollide(EAST);
-		collisionFaces[WEST.i()] = (x + 1 >= this.getTilesX()) || !this.tiles[x + 1][y][z].canCollide(WEST);
+		collisionFaces.set(EAST, (x - 1 < 0) || !this.tiles[x - 1][y][z].collides(EAST));
+		collisionFaces.set(WEST, (x + 1 >= this.getTilesX()) || !this.tiles[x + 1][y][z].collides(WEST));
 		
-		collisionFaces[DOWN.i()] = (y - 1 < 0) || !this.tiles[x][y - 1][z].canCollide(DOWN);
-		collisionFaces[UP.i()] = (y + 1 >= this.getTilesY()) || !this.tiles[x][y + 1][z].canCollide(UP);
+		collisionFaces.set(DOWN, (y - 1 < 0) || !this.tiles[x][y - 1][z].collides(DOWN));
+		collisionFaces.set(UP, (y + 1 >= this.getTilesY()) || !this.tiles[x][y + 1][z].collides(UP));
 		
-		collisionFaces[SOUTH.i()] = (z - 1 < 0) || !this.tiles[x][y][z - 1].canCollide(SOUTH);
-		collisionFaces[NORTH.i()] = (z + 1 >= this.getTilesZ()) || !this.tiles[x][y][z + 1].canCollide(NORTH);
+		collisionFaces.set(SOUTH, (z - 1 < 0) || !this.tiles[x][y][z - 1].collides(SOUTH));
+		collisionFaces.set(NORTH, (z + 1 >= this.getTilesZ()) || !this.tiles[x][y][z + 1].collides(NORTH));
 	}
 	
 	/** @return See {@link #tilesX} */
@@ -762,8 +764,8 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 			}
 			
 			@Override
-			public boolean[] getCollisionFaces(){
-				return t.enabledBoundaries;
+			public CollisionFaces getCollisionFaces(){
+				return t.collisionFaces;
 			}
 			
 			@Override

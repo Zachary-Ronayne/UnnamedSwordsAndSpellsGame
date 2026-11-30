@@ -216,7 +216,7 @@ public abstract class EntityState<V extends ZVector<V>> extends GameThingState{
 		// For all collisions, find where it would be collided based on this object's current position
 		int i = 0;
 		do{
-			this.position = sortedCollisions.get(i).computeNewMinPos(this.position);
+			this.position = sortedCollisions.get(i).computeNewPos(this.position);
 			i++;
 		}while(i < sortedCollisions.size());
 		

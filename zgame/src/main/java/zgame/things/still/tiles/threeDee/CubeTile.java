@@ -2,6 +2,8 @@ package zgame.things.still.tiles.threeDee;
 
 import zgame.core.utils.ZMath;
 import zgame.physics.V3D;
+import zgame.physics.collision.threeDee.CollisionFaces;
+import zgame.physics.collision.threeDee.CollisionFacesAll;
 import zgame.physics.material.Material;
 import zgame.things.still.tiles.TileType3D;
 import zgame.things.type.bounds.threeDee.clickable.ClickerBounds;
@@ -29,14 +31,13 @@ public abstract class CubeTile extends TileType3D implements RectPrismShape{
 	}
 	
 	@Override
-	public boolean[] getCollisionFaces(){
-		// TODO what should collision faces be? Should these even remain as a method?
-		return new boolean[]{true, true, true, true, true, true};
+	public boolean collides(Tile3D t, Direction3D face){
+		return t.getCollisionFaces().collides(face);
 	}
 	
 	@Override
-	public boolean canCollide(Tile3D t, Direction3D face){
-		return this.getCollisionFaces()[face.i()];
+	public CollisionFaces getCollisionFaces(){
+		return CollisionFacesAll.INSTANCE;
 	}
 	
 	@Override

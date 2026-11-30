@@ -1,6 +1,7 @@
 package zgame.things.type.bounds.threeDee.shape;
 
 import zgame.physics.V3D;
+import zgame.physics.collision.threeDee.CollisionFaces;
 import zgame.things.type.bounds.threeDee.bounds.shape.RectPrismBounds;
 import zgame.things.type.bounds.threeDee.bounds.shape.ShapedBounds3D;
 import zgame.world.Direction3D;
@@ -8,8 +9,8 @@ import zgame.world.Direction3D;
 /** An axis aligned rectangular prism with no position */
 public interface RectPrismShape extends Shape3D{
 	
-	/** An array indexed by {@link Direction3D} indicating which faces can be collided with, true for allowing a collision, false  otherwise */
-	boolean[] getCollisionFaces();
+	/** The object indicating which faces can be collided with */
+	CollisionFaces getCollisionFaces();
 	
 	@Override
 	default ShapedBounds3D atPosition(V3D pos){
@@ -21,7 +22,7 @@ public interface RectPrismShape extends Shape3D{
 			}
 			
 			@Override
-			public boolean[] getCollisionFaces(){
+			public CollisionFaces getCollisionFaces(){
 				return r.getCollisionFaces();
 			}
 			

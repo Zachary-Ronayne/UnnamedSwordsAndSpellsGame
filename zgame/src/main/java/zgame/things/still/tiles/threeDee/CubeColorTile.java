@@ -43,7 +43,6 @@ public class CubeColorTile extends CubeTile{
 		
 		// issue#48 only render the necessary faces
 		
-		// TODO return vectors for the coordinates and dimensions
 		var pos = t.getBottomCenter();
 		var dims = t.getDimensions();
 		r.drawRectPrism(new RectRender3D(

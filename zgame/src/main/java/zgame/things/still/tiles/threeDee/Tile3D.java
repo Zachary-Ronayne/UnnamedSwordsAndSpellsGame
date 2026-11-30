@@ -3,6 +3,8 @@ package zgame.things.still.tiles.threeDee;
 import zgame.core.graphics.Renderer;
 import zgame.physics.V3D;
 import zgame.physics.collision.Collision3D;
+import zgame.physics.collision.threeDee.CollisionFaces;
+import zgame.physics.collision.threeDee.CollisionFacesPer;
 import zgame.physics.material.Material;
 import zgame.things.still.tiles.Tile;
 import zgame.things.still.tiles.TileType;
@@ -14,7 +16,7 @@ import zgame.world.Direction3D;
 import zgame.things.core.Room3D;
 
 /** A {@link GameThing} with a position based on indexes in an array. The indexes of this object should directly correlate to its position */
-public class Tile3D extends Tile<V3D> implements Bounds3D{
+public class Tile3D extends Tile<V3D> implements Bounds3D, CollisionFaces{
 	
 	/** The default size of tiles */
 	public static final double TILE_SIZE = 1;
@@ -35,11 +37,8 @@ public class Tile3D extends Tile<V3D> implements Bounds3D{
 	/** The bottom center position of the full area this tile's index takes up */
 	private final V3D minPos;
 	
-	/**
-	 * The faces of this tile can cause collisions, indexed using {@link Direction3D}, true for allowing collision, false for no collision.
-	 * Should be set by a {@link Room3D} when a tile is set
-	 */
-	private final boolean[] collisionFaces;
+	/** The faces of this tile can cause collisions. Should be set by a {@link Room3D} when a tile is set */
+	private final CollisionFacesPer collisionFaces;
 	
 	/**
 	 * Make a new tile at the given index as an air tile
@@ -62,7 +61,7 @@ public class Tile3D extends Tile<V3D> implements Bounds3D{
 	 */
 	public Tile3D(int x, int y, int z, TileType3D type){
 		super();
-		this.collisionFaces = new boolean[6];
+		this.collisionFaces = new CollisionFacesPer();
 		this.xIndex = x;
 		this.yIndex = y;
 		this.zIndex = z;
@@ -129,7 +128,7 @@ public class Tile3D extends Tile<V3D> implements Bounds3D{
 	}
 	
 	/** @return See {@link #collisionFaces} */
-	public boolean[] getCollisionFaces(){
+	public CollisionFacesPer getCollisionFaces(){
 		return this.collisionFaces;
 	}
 	
@@ -137,8 +136,9 @@ public class Tile3D extends Tile<V3D> implements Bounds3D{
 	 * @param face The face which is being checked
 	 * @return true if this tile can collide with things on the given face, false otherwise
 	 */
-	public boolean canCollide(Direction3D face){
-		return this.getType().canCollide(this, face);
+	@Override
+	public boolean collides(Direction3D face){
+		return this.getType().collides(this, face);
 	}
 	
 	@Override

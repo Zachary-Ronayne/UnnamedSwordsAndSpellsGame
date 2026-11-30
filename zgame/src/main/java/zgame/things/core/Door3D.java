@@ -4,6 +4,8 @@ import zgame.core.graphics.RectRender3D;
 import zgame.core.graphics.Renderer;
 import zgame.core.graphics.ZColor;
 import zgame.physics.V3D;
+import zgame.physics.collision.threeDee.CollisionFaces;
+import zgame.physics.collision.threeDee.CollisionFacesNone;
 import zgame.things.type.bounds.threeDee.bounds.shape.RectPrismBounds;
 import zgame.things.type.bounds.threeDee.clickable.RectPrismClickable;
 
@@ -64,8 +66,7 @@ public class Door3D extends Door<V3D> implements RectPrismClickable, RectPrismBo
 	}
 	
 	@Override
-	public boolean[] getCollisionFaces(){
-		// TODO make a constant for representing no collision, or probably make this an object instead of a plain boolean array
-		return new boolean[]{false, false, false, false, false, false};
+	public CollisionFaces getCollisionFaces(){
+		return CollisionFacesNone.INSTANCE;
 	}
 }

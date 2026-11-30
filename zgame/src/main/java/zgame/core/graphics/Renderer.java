@@ -28,7 +28,8 @@ import java.nio.FloatBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-// TODO fix issues with everything flickering, probably need to do something with enabling opengl double buffering, or this is just from positions wildly being flipped back and forth
+// TODO next, fix the camera not panning when moving the mouse in 3D
+// TODO next, fix collision issues preventing a player from sitting still
 
 /**
  * A class that handles OpenGL operations related to drawing objects.

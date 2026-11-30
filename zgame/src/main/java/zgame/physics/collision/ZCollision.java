@@ -5,6 +5,8 @@ import java.awt.geom.Line2D;
 import zgame.core.utils.ZMath;
 import zgame.core.utils.ZPoint2D;
 import zgame.core.utils.ZRect2D;
+import zgame.physics.collision.threeDee.CollisionFaces;
+
 import static zgame.world.Direction3D.*;
 
 // TODO retest all methods, make sure they correctly return the new positions
@@ -627,7 +629,7 @@ public final class ZCollision{
 	 * @param collisionFaces The faces of the rect which should be enabled for collision checks
 	 * @return A collision result representing how the cylinder should move
 	 */
-	public static Collision3D rectToCylinderBasic(double rx, double ry, double rz, double rw, double rh, double rl, double cx, double cy, double cz, double cr, double ch, boolean[] collisionFaces){
+	public static Collision3D rectToCylinderBasic(double rx, double ry, double rz, double rw, double rh, double rl, double cx, double cy, double cz, double cr, double ch, CollisionFaces collisionFaces){
 		// With no intersection, there is no collision
 		if(!rectIntersectsCylinder(rx, ry, rz, rw, rh, rl, cx, cy, cz, cr, ch)) return new Collision3D(cx, cy, cz);
 		
@@ -643,13 +645,13 @@ public final class ZCollision{
 		// Check the x axis, left and right
 		double rxl = rx - hrw;
 		double eastDist = -1;
-		if(collisionFaces[EAST.i()]){
+		if(collisionFaces.collides(EAST)){
 			eastDist = circleDistanceLineSegment(rz - hrl, rz + hrl, rxl, cz, rxl + (rxl - cx), cr, true);
 			if(eastDist > 0 && eastDist < rw){
 				moveX = -eastDist;
 			}
 		}
-		if(collisionFaces[WEST.i()]){
+		if(collisionFaces.collides(WEST)){
 			double rxr = rx + hrw;
 			double westDist = circleDistanceLineSegment(rz + hrl, rz + hrl, rxr, cz, cx, cr, true);
 			if(westDist > 0 && westDist < rw && (westDist < eastDist || eastDist < 0)){
@@ -660,13 +662,13 @@ public final class ZCollision{
 		// Check the z axis, front and back
 		double rzb = rz + hrl;
 		double northDist = -1;
-		if(collisionFaces[NORTH.i()]){
+		if(collisionFaces.collides(NORTH)){
 			northDist = circleDistanceLineSegment(rx - hrw, rx + hrw, rzb, cx, rzb + (cz - rzb), cr, true);
 			if(northDist > 0 && northDist < rl){
 				moveZ = northDist;
 			}
 		}
-		if(collisionFaces[SOUTH.i()]){
+		if(collisionFaces.collides(SOUTH)){
 			double rzf = rz - hrl;
 			double frontDist = circleDistanceLineSegment(rx - hrw, rx + hrw, rzf, cx, cz, cr, false);
 			if(frontDist > 0 && frontDist < rl && (frontDist < northDist || northDist < 0)){
@@ -679,13 +681,13 @@ public final class ZCollision{
 		boolean touchCeiling = false;
 		double upDist = (ry + rh) - cy;
 		double downDist = (cy + ch) - ry;
-		if(collisionFaces[UP.i()]){
+		if(collisionFaces.collides(UP)){
 			if(upDist > 0 && upDist < rh){
 				moveY = upDist;
 				touchFloor = true;
 			}
 		}
-		if(collisionFaces[DOWN.i()]){
+		if(collisionFaces.collides(DOWN)){
 			if(downDist > 0 && downDist < rh && (downDist < upDist || upDist < 0)){
 				moveY = -downDist;
 				touchCeiling = true;
@@ -817,9 +819,10 @@ public final class ZCollision{
 	 * @param sy The center y coordinate of the sphere
 	 * @param sz The center z coordinate of the sphere
 	 * @param sr The radius of the sphere
+	 * @param collisionFaces The faces of the rectangular prism which can collide
 	 * @return A collision result representing how the sphere should move
 	 */
-	public static Collision3D rectToSphereBasic(double rx, double ry, double rz, double rw, double rh, double rl, double sx, double sy, double sz, double sr, boolean[] collisionFaces){
+	public static Collision3D rectToSphereBasic(double rx, double ry, double rz, double rw, double rh, double rl, double sx, double sy, double sz, double sr, CollisionFaces collisionFaces){
 		// With no intersection, there is no collision
 		if(!rectIntersectsSphere(rx, ry - rh * 0.5, rz, rw, rh, rl, sx, sy, sz, sr)){
 			return new Collision3D(sx, sy, sz);
@@ -838,36 +841,43 @@ public final class ZCollision{
 		double wallAngle = 0;
 		
 		// Find the distances per face of the rect from the sphere, using the one that requires the least movement on that axis
-		if(collisionFaces[WEST.i()] || collisionFaces[EAST.i()]){
+		boolean west = collisionFaces.collides(WEST);
+		boolean east = collisionFaces.collides(EAST);
+		boolean down = collisionFaces.collides(DOWN);
+		boolean up = collisionFaces.collides(UP);
+		boolean north = collisionFaces.collides(NORTH);
+		boolean south = collisionFaces.collides(SOUTH);
+		
+		if(west || east){
 			double eastDist = distanceSphereToRectPlane(sy, sx, sz, sr, ry, rx, rz, rh, rw, rl, true);
 			double westDist = distanceSphereToRectPlane(sy, sx, sz, sr, ry, rx, rz, rh, rw, rl, false);
 			if(Math.abs(eastDist) < Math.abs(westDist)) {
-				if(collisionFaces[WEST.i()]) move[X] = eastDist;
+				if(west) move[X] = eastDist;
 			}
 			else {
-				if(collisionFaces[EAST.i()]) move[X] = westDist;
+				if(east) move[X] = westDist;
 			}
 		}
 		
-		if(collisionFaces[DOWN.i()] || collisionFaces[UP.i()]){
+		if(down || up){
 			double uupDist = distanceSphereToRectPlane(sx, sy, sz, sr, rx, ry, rz, rw, rh, rl, true);
 			double upDist = distanceSphereToRectPlane(sx, sy, sz, sr, rx, ry, rz, rw, rh, rl, false);
 			if(Math.abs(uupDist) < Math.abs(upDist)){
-				if(collisionFaces[UP.i()]) move[Y] = uupDist;
+				if(up) move[Y] = uupDist;
 			}
 			else{
-				if(collisionFaces[DOWN.i()]) move[Y] = upDist;
+				if(down) move[Y] = upDist;
 			}
 		}
 		
-		if(collisionFaces[NORTH.i()] || collisionFaces[SOUTH.i()]){
+		if(north || south){
 			double northDist = distanceSphereToRectPlane(sy, sz, sx, sr, ry, rz, rx, rh, rl, rw, true);
 			double southDist = distanceSphereToRectPlane(sy, sz, sx, sr, ry, rz, rx, rh, rl, rw, false);
 			if(Math.abs(northDist) < Math.abs(southDist)) {
-				if(collisionFaces[NORTH.i()]) move[Z] = northDist;
+				if(north) move[Z] = northDist;
 			}
 			else {
-				if(collisionFaces[SOUTH.i()]) move[Z] = southDist;
+				if(south) move[Z] = southDist;
 			}
 		}
 		

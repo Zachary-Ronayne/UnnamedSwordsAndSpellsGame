@@ -6,6 +6,8 @@ import zgame.core.sound.ManagedSoundSource;
 import zgame.core.state.MenuNode;
 import zgame.core.utils.ZRect3D;
 import zgame.physics.V3D;
+import zgame.physics.collision.threeDee.CollisionFaces;
+import zgame.physics.collision.threeDee.CollisionFacesNone;
 import zgame.things.core.state.StaticThing;
 import zgame.things.core.GameThing;
 import zgame.things.type.bounds.threeDee.ModifiableRectDims3D;
@@ -112,8 +114,8 @@ public class SpellMakerThing extends StaticThing<V3D> implements ZThingClickDete
 	}
 	
 	@Override
-	public boolean[] getCollisionFaces(){
-		return new boolean[]{false, false, false, false, false, false};
+	public CollisionFaces getCollisionFaces(){
+		return CollisionFacesNone.INSTANCE;
 	}
 	
 	@Override

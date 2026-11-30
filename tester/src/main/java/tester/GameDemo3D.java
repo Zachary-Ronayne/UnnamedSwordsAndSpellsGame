@@ -12,6 +12,8 @@ import zgame.core.utils.ZMath;
 import zgame.core.utils.ZRect2D;
 import zgame.menu.Menu;
 import zgame.physics.V3D;
+import zgame.physics.collision.threeDee.CollisionFaces;
+import zgame.physics.collision.threeDee.CollisionFacesNone;
 import zgame.physics.material.Materials;
 import zgame.settings.BooleanTypeSetting;
 import zgame.settings.DoubleTypeSetting;
@@ -446,12 +448,6 @@ public class GameDemo3D extends Game{
 		}
 		
 		@Override
-		public V3D getMinPosition(){
-			// TODO is this correct?
-			return this.getStatePosition();
-		}
-		
-		@Override
 		public V3D getDimensions(){
 			return new V3D(0.5, 0.5, 0.5);
 		}
@@ -497,8 +493,13 @@ public class GameDemo3D extends Game{
 		}
 		
 		@Override
-		public boolean[] getCollisionFaces(){
-			return new boolean[]{false, false, false, false, false, false};
+		public CollisionFaces getCollisionFaces(){
+			return CollisionFacesNone.INSTANCE;
+		}
+		
+		@Override
+		public V3D getBottomCenter(){
+			return this.getStatePosition();
 		}
 	}
 	
@@ -515,6 +516,11 @@ public class GameDemo3D extends Game{
 		@Override
 		public double getCylinderHeight(){
 			return this.getDimensions().getHeight();
+		}
+		
+		@Override
+		public V3D getBottomCenter(){
+			return this.getStatePosition();
 		}
 		
 		@Override
@@ -580,8 +586,7 @@ public class GameDemo3D extends Game{
 		}
 		
 		@Override
-		public V3D getMinPosition(){
-			// TODO is this correct?
+		public V3D getBottomCenter(){
 			return this.getStatePosition();
 		}
 		

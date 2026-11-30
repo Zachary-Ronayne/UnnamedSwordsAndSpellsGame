@@ -11,6 +11,7 @@ import zgame.core.utils.ZMath;
 import zgame.core.utils.ZPoint3D;
 import zgame.physics.V3D;
 import zgame.physics.collision.ZCollision;
+import zgame.physics.collision.threeDee.CollisionFacesAll;
 import zgame.things.entity.mobility.MobilityEntity3D;
 import zgame.things.entity.mobility.MobilityType;
 import zgame.things.type.bounds.threeDee.bounds.shape.SphereBounds;
@@ -156,8 +157,7 @@ public class CollisionDemo3D extends Game{
 		}
 		
 		@Override
-		public V3D getMinPosition(){
-			// TODO is this correct?
+		public V3D getCenterPosition(){
 			return this.getStatePosition();
 		}
 	}
@@ -233,7 +233,7 @@ public class CollisionDemo3D extends Game{
 			var sphereB = new RectRender3D(sphere.getX(), sphere.getY(), sphere.getZ(), sRadius * 2, sRadius * 2, sRadius * 2);
 			var collision = ZCollision.rectToSphereBasic(
 					RECT.getX(), RECT.getY() + RECT.getHeight() * 0.5, RECT.getZ(), RECT.getWidth(), RECT.getHeight(), RECT.getLength(),
-					sphere.getX(), sphere.getY(), sphere.getZ(), sRadius, new boolean[]{true, true, true, true, true, true}
+					sphere.getX(), sphere.getY(), sphere.getZ(), sRadius, CollisionFacesAll.INSTANCE
 			);
 			
 			// TODO retest this

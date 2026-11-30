@@ -39,7 +39,7 @@ public non-sealed abstract class TileType3D extends TileType<V3D> implements Sha
 	 * @param face The face which is being checked
 	 * @return true if this tile can collide with things on the given face, false otherwise
 	 */
-	public abstract boolean canCollide(Tile3D t, Direction3D face);
+	public abstract boolean collides(Tile3D t, Direction3D face);
 	
 	// TODO should this be moved to bounds 3D? Probably renamed to something more abstract that isn't directly related to clicking
 	/**
