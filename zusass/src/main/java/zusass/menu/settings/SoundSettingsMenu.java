@@ -46,7 +46,7 @@ public class SoundSettingsMenu extends BaseSettingsMenu{
 		 * @param menu The menu containing this button
 		 */
 		public SoundButton(int index, DoubleTypeSetting setting, String name, SoundSettingsMenu menu){
-			super(10, 150 + 50 * index, setting, name, 0.0, 100.0, menu);
+			super(10, 150 + 50 * index, setting, name, menu);
 			this.setWidth(500);
 			this.setting = setting;
 		}

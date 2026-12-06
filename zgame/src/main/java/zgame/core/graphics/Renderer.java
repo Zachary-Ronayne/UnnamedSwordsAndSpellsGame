@@ -28,7 +28,6 @@ import java.nio.FloatBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-// TODO next, fix the camera not panning when moving the mouse in 3D
 // TODO next, fix collision issues preventing a player from sitting still
 
 /**

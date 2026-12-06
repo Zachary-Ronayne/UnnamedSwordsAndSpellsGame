@@ -31,12 +31,12 @@ public class Setting<T> implements Saveable{
 	 */
 	@SuppressWarnings("unchecked")
 	public void setRaw(Object value){
-		this.value = (T)value;
+		this.value = this.type.sanitize((T)value);
 	}
 	
 	/** @param value The new value of the setting */
 	public void set(T value){
-		this.value = value;
+		this.setRaw(value);
 	}
 	
 	/** @return The value of this setting */

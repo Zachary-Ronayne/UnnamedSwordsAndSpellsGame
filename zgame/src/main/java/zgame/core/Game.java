@@ -1108,8 +1108,9 @@ public class Game implements Saveable, Destroyable{
 		
 		// Axes swapped because of the way that it feels like it should be when moving a mouse around
 		var mi = this.getMouseInput();
-		var dx = mi.dy() * this.get(DoubleTypeSetting.CAMERA_LOOK_SPEED_X);
-		var dy = mi.dx() * this.get(DoubleTypeSetting.CAMERA_LOOK_SPEED_Y);
+		// Dividing by a large offset to make the user facing number easier to follow
+		var dx = mi.dy() * this.get(DoubleTypeSetting.CAMERA_LOOK_SPEED_X) / 10000.0;
+		var dy = mi.dx() * this.get(DoubleTypeSetting.CAMERA_LOOK_SPEED_Y) / 10000.0;
 		
 		// Invert if applicable
 		if(this.get(BooleanTypeSetting.CAMERA_LOOK_INVERT_X)) dx = -dx;

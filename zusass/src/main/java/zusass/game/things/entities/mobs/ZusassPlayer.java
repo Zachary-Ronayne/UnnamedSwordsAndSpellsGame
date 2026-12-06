@@ -103,9 +103,9 @@ public class ZusassPlayer extends ZusassMob{
 	private static final String SOUND_SOURCE_TAKE_DAMAGE = "takeDamage";
 	
 	/**
-	 * Create a new object from json
+	 * Create a new object from Json
 	 *
-	 * @param e The json
+	 * @param e The Json
 	 */
 	public ZusassPlayer(JsonElement e){
 		this();
@@ -216,7 +216,7 @@ public class ZusassPlayer extends ZusassMob{
 		
 		// If in free cam, move the camera instead
 		if(this.cameraState == CameraState.FREE_CAM) this.handleFreeCam(dt, cam.getCurrentYaw(), cam.getCurrentPitch(), left, right, forward, backward, up, down);
-			// Otherwise handle normal controls
+		// Otherwise handle normal controls
 		else this.handleMobilityControls(dt, cam.getYaw(), cam.getPitch(), left, right, forward, backward, up, down);
 		
 		// Turn sprinting on or off

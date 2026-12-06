@@ -13,11 +13,9 @@ public class DoubleSettingsButton extends NumberSettingsButton<Double>{
 	 * @param y See {@link #getY()}
 	 * @param setting See {@link #setting}
 	 * @param name The display text of the setting
-	 * @param min The minimum value this setting can be scrolled to
-	 * @param max The maximum value this setting can be scrolled to
 	 */
-	public DoubleSettingsButton(double x, double y, DoubleTypeSetting setting, String name, Double min, Double max, BaseSettingsMenu menu){
-		super(x, y, setting, name, min, max, true, menu);
+	public DoubleSettingsButton(double x, double y, DoubleTypeSetting setting, String name, BaseSettingsMenu menu){
+		super(x, y, setting, name, true, menu);
 	}
 	
 	@Override

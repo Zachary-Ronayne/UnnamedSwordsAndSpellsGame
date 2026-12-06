@@ -133,6 +133,15 @@ public abstract class SettingType<T>{
 	}
 	
 	/**
+	 * Create a version of the value for this setting that is valid
+	 * @param v The value to sanitize
+	 * @return The corrected version of the value, by default directly returns v
+	 */
+	public T sanitize(T v){
+		return v;
+	}
+	
+	/**
 	 * Add the given types to the static mapping of all settings.
 	 *
 	 * @param t The type to add
@@ -154,12 +163,12 @@ public abstract class SettingType<T>{
 	/**
 	 * Save the value of the given setting of this type to a jason element used for saving
 	 * @param setting The setting to convert
-	 * @return The json element to save
+	 * @return The Json element to save
 	 */
 	public abstract JsonElement toJson(Setting<T> setting);
 	
 	/**
-	 * Load the value of this setting from the given json element
+	 * Load the value of this setting from the given Json element
 	 * @param e The element to load from
 	 * @return The value of the setting
 	 */

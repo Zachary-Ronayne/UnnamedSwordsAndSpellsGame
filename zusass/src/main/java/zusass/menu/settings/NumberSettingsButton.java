@@ -4,7 +4,7 @@ import zgame.core.Game;
 import zgame.menu.scroller.HorizontalSelectionScroller;
 import zgame.settings.DoubleTypeSetting;
 import zgame.settings.IntTypeSetting;
-import zgame.settings.SettingType;
+import zgame.settings.NumberTypeSetting;
 import zusass.menu.comp.ZusassTextBox;
 
 import java.util.Objects;
@@ -14,7 +14,7 @@ import java.util.Objects;
  *
  * @param <N> The number type of this setting
  */
-public abstract class NumberSettingsButton<N extends Number> extends SettingsButtonTextBox<SettingType<N>, N> implements ValueSettingsButton{
+public abstract class NumberSettingsButton<N extends Number> extends SettingsButtonTextBox<NumberTypeSetting<N>, N> implements ValueSettingsButton{
 	
 	/** The scroller used to change this setting */
 	private final HorizontalSelectionScroller scroller;
@@ -32,21 +32,19 @@ public abstract class NumberSettingsButton<N extends Number> extends SettingsBut
 	 * @param y See {@link #getY()}
 	 * @param setting See {@link #setting}
 	 * @param name The display text of the setting
-	 * @param min The minimum value this setting can be scrolled to
-	 * @param max The maximum value this setting can be scrolled to
 	 */
-	public NumberSettingsButton(double x, double y, SettingType<N> setting, String name, N min, N max, boolean allowDecimal, BaseSettingsMenu menu){
-		super(x, y, 300, 45, setting, menu);
+	public NumberSettingsButton(double x, double y, NumberTypeSetting<N> setting, String name, boolean allowDecimal, BaseSettingsMenu menu){
+		super(x, y, 600, 45, setting, menu);
 		this.allowDecimal = allowDecimal;
 		this.setHint(name + "...");
 		this.setLabel(name + ": ");
-		if(min != null && max != null){
+		var range = setting.getRange();
+		if(range != null){
+			var min = range.getMin();
+			var max = range.getMax();
 			if(allowDecimal) this.setMode(min.doubleValue() < 0 || max.doubleValue() < 0 ? Mode.FLOAT : Mode.FLOAT_POS);
 			else this.setMode(min.doubleValue() < 0 || max.doubleValue() < 0 ? Mode.INT : Mode.INT_POS);
-		}
-		else this.setMode(allowDecimal ? Mode.FLOAT : Mode.INT);
-		
-		if(min != null && max != null){
+			
 			this.scroller = new HorizontalSelectionScroller(min.doubleValue(), max.doubleValue(), this){
 				@Override
 				public void onScrollValueChange(double oldValue, double newValue){
@@ -57,7 +55,11 @@ public abstract class NumberSettingsButton<N extends Number> extends SettingsBut
 			};
 			this.addThing(this.scroller);
 		}
-		else this.scroller = null;
+		else{
+			this.scroller = null;
+			this.setMode(allowDecimal ? Mode.FLOAT : Mode.INT);
+		}
+		
 		
 		this.setSettingValue(Game.get().getAny(setting).doubleValue());
 	}
@@ -114,6 +116,7 @@ public abstract class NumberSettingsButton<N extends Number> extends SettingsBut
 	
 	/**
 	 * Called when the scroller moves, not necessarily when the value changes. Does nothing by default, override for custom behavior
+	 *
 	 * @param oldValue The old value before the scroll
 	 * @param newValue The new value after the scroll
 	 */

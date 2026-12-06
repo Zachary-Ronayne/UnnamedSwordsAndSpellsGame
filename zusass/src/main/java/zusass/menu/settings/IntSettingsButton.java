@@ -13,11 +13,9 @@ public class IntSettingsButton extends NumberSettingsButton<Integer>{
 	 * @param y See {@link #getY()}
 	 * @param setting See {@link #setting}
 	 * @param name The display text of the setting
-	 * @param min The minimum value this setting can be scrolled to
-	 * @param max The maximum value this setting can be scrolled to
 	 */
-	public IntSettingsButton(double x, double y, IntTypeSetting setting, String name, Integer min, Integer max, BaseSettingsMenu menu){
-		super(x, y, setting, name, min, max, false, menu);
+	public IntSettingsButton(double x, double y, IntTypeSetting setting, String name, BaseSettingsMenu menu){
+		super(x, y, setting, name, false, menu);
 	}
 	
 	@Override
