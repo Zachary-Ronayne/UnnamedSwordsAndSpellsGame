@@ -203,7 +203,7 @@ public class Tile3D extends Tile<V3D> implements Bounds3D, CollisionFaces{
 	}
 	
 	@Override
-	public Collision3D collide(Bounds3D bounds){
-		return (Collision3D)this.collideDimensions(bounds);
+	public Collision3D collideWith(Bounds3D bounds){
+		return (Collision3D)this.collideWithDimensions(bounds);
 	}
 }

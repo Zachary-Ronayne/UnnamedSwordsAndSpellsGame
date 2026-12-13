@@ -167,7 +167,7 @@ public class Tile2D extends Tile<V2D> implements Bounds2D{
 	}
 	
 	@Override
-	public Collision2D collide(Bounds2D bounds){
-		return (Collision2D)this.collideDimensions(bounds);
+	public Collision2D collideWith(Bounds2D bounds){
+		return (Collision2D)this.collideWithDimensions(bounds);
 	}
 }

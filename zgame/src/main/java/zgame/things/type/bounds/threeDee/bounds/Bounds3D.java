@@ -116,14 +116,14 @@ public interface Bounds3D extends Bounds<V3D>, Shape3D{
 	ShapedBounds3D asShapedBounds();
 	
 	@Override
-	default Collision<V3D> collideDimensions(Bounds<V3D> bounds){
-		return this.collide((Bounds3D)bounds);
+	default Collision<V3D> collideWithDimensions(Bounds<V3D> bounds){
+		return this.collideWith((Bounds3D)bounds);
 	}
 	
 	/**
-	 * @param bounds The bounds this object is colliding with
-	 * @return The collision representing how this bounds will need to be moved to no longer be colliding with the given bounds
+	 * @param bounds The bounds that will need to move if it collides with this
+	 * @return The collision representing how bounds will need to be moved to no longer be colliding with this
 	 */
-	Collision3D collide(Bounds3D bounds);
+	Collision3D collideWith(Bounds3D bounds);
 	
 }

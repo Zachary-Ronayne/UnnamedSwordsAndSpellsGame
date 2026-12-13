@@ -28,10 +28,10 @@ public interface Bounds<V extends ZVector<V>> extends Shape<V>{
 	 */
 	boolean intersectsDimensions(Bounds<V> bounds);
 	/**
-	 * @param bounds The bounds that does not move during this collision
-	 * @return The collision representing how this bounds will need to be moved to no longer be colliding with the given bounds
+	 * @param bounds The bounds that will need to move if it collides with this
+	 * @return The collision representing how bounds will need to be moved to no longer be colliding with this
 	 */
-	Collision<V> collideDimensions(Bounds<V> bounds);
+	Collision<V> collideWithDimensions(Bounds<V> bounds);
 	
 	/** @return A shape representing this bounds */
 	ShapedBounds<V> asShapedBoundsDimension();

@@ -63,12 +63,12 @@ public non-sealed interface EmptyBounds3D extends ShapedBounds3D, EmptyShape3D{
 	
 	// No bounds, no collisions
 	@Override
-	default Collision<V3D> collideDimensions(Bounds<V3D> bounds){
+	default Collision<V3D> collideWithDimensions(Bounds<V3D> bounds){
 		return new Collision3D(this.getReferencePosition());
 	}
 	
 	@Override
-	default Collision3D collide(Bounds3D bounds){
+	default Collision3D collideWith(Bounds3D bounds){
 		return new Collision3D(this);
 	}
 	

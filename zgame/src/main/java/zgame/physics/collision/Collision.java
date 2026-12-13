@@ -3,7 +3,7 @@ package zgame.physics.collision;
 import zgame.physics.ZVector;
 
 /**
- * An object containing values for what should happen to an object when it collides with something
+ * An object containing values for how a bounds should move after colliding with a bounds
  * @param <V> The type of vector storing information about the collision
  */
 public sealed abstract class Collision<V extends ZVector<V>> permits Collision2D, Collision3D{
@@ -16,16 +16,17 @@ public sealed abstract class Collision<V extends ZVector<V>> permits Collision2D
 	private final boolean floor;
 	
 	// TODO figure out if both of these are needed or not
-	/** The original position that the collided object was at before the collision */
+	/** The original position that the moving bounds was at before the collision */
 	private final V originalPos;
 	
 	/** The amount the collided object should change its position to no longer collide */
 	private final V changePos;
 	
-	// TODO update docs
 	/**
 	 * Create a new {@link Collision} with the given material
 	 *
+	 * @param originalPos See {@link #originalPos}
+	 * @param changePos See {@link #changePos}
 	 * @param wall See {@link #wall}
 	 * @param ceiling See {@link #ceiling}
 	 * @param floor See {@link #floor}
@@ -38,11 +39,12 @@ public sealed abstract class Collision<V extends ZVector<V>> permits Collision2D
 		this.floor = floor;
 	}
 	
-	// TODO setup auto docs for getters, setters, etc
+	/** @return See {@link #changePos} */
 	public V changePos(){
 		return this.changePos;
 	}
 	
+	/** @return See {@link #originalPos} */
 	public V originalPos(){
 		return this.originalPos;
 	}

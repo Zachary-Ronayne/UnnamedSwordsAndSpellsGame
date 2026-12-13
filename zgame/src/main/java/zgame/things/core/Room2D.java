@@ -472,20 +472,17 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 		return false;
 	}
 	
-	/*
-	 TODO next, make this collide method "collideWith", and instead of this.collide(b) meaning this moves and b stays still, reverse it,
-	  this.collideWith(b) means this doesn't move, and b moves based on how the collideWith implementation of this decides it should be moved
-	 */
+	// TODO next, go through collision implementations and make sure they are computing the correct direction of movement, specifically tiles don't collide correctly
 	@Override
-	public Collision2D collide(Bounds2D bounds){
+	public Collision2D collideWith(Bounds2D bounds){
 		var bMinPos = bounds.getMinPosition();
 		var bMaxPos = bounds.getMaxPosition();
 		
 		var tMinPos = this.getMinPosition();
 		var tMaxPos = this.getMaxPosition();
 		
-		double newX = 0;
-		double newY = 0;
+		double dx = 0;
+		double dy = 0;
 		boolean left = false;
 		boolean right = false;
 		boolean ceiling = false;
@@ -495,30 +492,30 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 		if(this.isSolid(WALL_LEFT)){
 			left = true;
 			double diff = tMinPos.getX() - bMinPos.getX();
-			if(diff > 0) newX = diff;
+			if(diff > 0) dx = diff;
 		}
-		else if(this.isSolid(WALL_RIGHT)){
+		if(this.isSolid(WALL_RIGHT)){
 			right = true;
-			double diff = bMaxPos.getX() - tMaxPos.getX();
-			if(diff < 0) newX = diff;
+			double diff = tMaxPos.getX() - bMaxPos.getX();
+			if(diff < 0) dx = diff;
 		}
 		
 		// Check y axis
 		if(this.isSolid(WALL_CEILING)){
 			ceiling = true;
 			double diff = tMinPos.getY() - bMinPos.getY();
-			if(diff > 0) newY = diff;
+			if(diff > 0) dy = diff;
 		}
-		else if(this.isSolid(WALL_FLOOR)){
+		if(this.isSolid(WALL_FLOOR)){
 			floor = true;
-			double diff = bMaxPos.getY() - tMaxPos.getY();
-			if(diff < 0) newY = diff;
+			double diff = tMaxPos.getY() - bMaxPos.getY();
+			if(diff < 0) dy = diff;
 		}
 		
 		// Final collision from all walls
-		var newMinPos = new V2D(newX, newY);
-		var currentRefPos = this.getReferencePosition();
-		return new Collision2D(currentRefPos, newMinPos.add(currentRefPos.inverse()), left, right, ceiling, floor);
+		var posChange = new V2D(dx, dy);
+		// TODO will this be a problem doing all relative changes instead of absolute positioning?
+		return new Collision2D(bounds.getReferencePosition(), posChange, left, right, ceiling, floor);
 	}
 	
 	// TODO does it make sense to return a rectangle bounds? May need to make another shape that's an "inverse" rectangle, i.e. only colliding on the inside

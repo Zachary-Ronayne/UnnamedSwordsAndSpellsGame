@@ -689,16 +689,16 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	}
 	
 	@Override
-	public Collision3D collide(Bounds3D bounds){
+	public Collision3D collideWith(Bounds3D bounds){
 		var bMinPos = bounds.getMinPosition();
 		var bMaxPos = bounds.getMaxPosition();
 		
 		var tMinPos = this.getMinPosition();
 		var tMaxPos = this.getMaxPosition();
 		
-		double newX = 0;
-		double newY = 0;
-		double newZ = 0;
+		double dx = 0;
+		double dy = 0;
+		double dz = 0;
 		boolean wall = false;
 		boolean ceiling = false;
 		boolean floor = false;
@@ -709,44 +709,43 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 		if(this.boundaryEnabled(EAST)){
 			wall = true;
 			double diff = tMinPos.getX() - bMinPos.getX();
-			if(diff > 0) newX = diff;
+			if(diff > 0) dx = diff;
 		}
-		else if(this.boundaryEnabled(WEST)){
+		if(this.boundaryEnabled(WEST)){
 			wall = true;
-			double diff = bMaxPos.getX() - tMaxPos.getX();
-			if(diff < 0) newX = diff;
+			double diff = tMaxPos.getX() - bMaxPos.getX();
+			if(diff < 0) dx = diff;
 		}
 		
 		// Check y axis
 		if(this.boundaryEnabled(DOWN)){
 			ceiling = true;
 			double diff = tMinPos.getY() - bMinPos.getY();
-			if(diff > 0) newY = diff;
+			if(diff > 0) dy = diff;
 		}
-		else if(this.boundaryEnabled(UP)){
+		if(this.boundaryEnabled(UP)){
 			floor = true;
-			double diff = bMaxPos.getY() - tMaxPos.getY();
-			if(diff < 0) newY = diff;
+			double diff = tMaxPos.getY() - bMaxPos.getY();
+			if(diff < 0) dy = diff;
 		}
 		
 		// Check z axis
 		if(this.boundaryEnabled(SOUTH)){
 			ceiling = true;
 			double diff = tMinPos.getZ() - bMinPos.getZ();
-			if(diff > 0) newZ = diff;
+			if(diff > 0) dz = diff;
 		}
-		else if(this.boundaryEnabled(NORTH)){
+		if(this.boundaryEnabled(NORTH)){
 			floor = true;
-			double diff = bMaxPos.getZ() - tMaxPos.getZ();
-			if(diff < 0) newZ = diff;
+			double diff = tMaxPos.getZ() - bMaxPos.getZ();
+			if(diff < 0) dz = diff;
 		}
 		
 		// TODO test that wall angle makes sense
 		
 		// Final collision from all walls
-		var newMinPos = new V3D(newX, newY, newZ);
-		var currentRefPos = this.getReferencePosition();
-		return new Collision3D(currentRefPos, newMinPos.add(currentRefPos.inverse()), wall, ceiling, floor, wallAngle);
+		var posChange = new V3D(dx, dy, dz);
+		return new Collision3D(bounds.getReferencePosition(), posChange, wall, ceiling, floor, wallAngle);
 	}
 	
 	// TODO does it make sense to return a rectangle bounds? May need to make another shape that's an "inverse" rectangle, i.e. only colliding on the inside

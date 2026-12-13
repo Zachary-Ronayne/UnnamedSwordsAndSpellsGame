@@ -45,11 +45,11 @@ public non-sealed interface EmptyBounds2D extends ShapedBounds2D, EmptyShape2D{
 	
 	// No bounds, no collisions
 	@Override
-	default Collision<V2D> collideDimensions(Bounds<V2D> bounds){
+	default Collision<V2D> collideWithDimensions(Bounds<V2D> bounds){
 		return new Collision2D(this.getReferencePosition());
 	}
 	@Override
-	default Collision2D collide(Bounds2D bounds){
+	default Collision2D collideWith(Bounds2D bounds){
 		return new Collision2D(this.getReferencePosition());
 	}
 	@Override

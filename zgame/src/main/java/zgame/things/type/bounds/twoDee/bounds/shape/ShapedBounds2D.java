@@ -31,7 +31,7 @@ public sealed interface ShapedBounds2D extends Bounds2D, ShapedBounds<V2D> permi
 	}
 	
 	@Override
-	default Collision2D collide(Bounds2D bounds){
+	default Collision2D collideWith(Bounds2D bounds){
 		return switch(bounds.asShapedBounds()){
 			// No bounds, no intersection
 			case EmptyBounds2D ignore -> new Collision2D(this.getReferencePosition());

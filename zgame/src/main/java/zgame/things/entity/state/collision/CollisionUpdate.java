@@ -9,17 +9,17 @@ import zgame.things.type.bounds.Bounds;
 /** An update for an individual collision occurring */
 public class CollisionUpdate<V extends ZVector<V>>{
 	
-	/** The collision which occurred */
+	/** The initial collision which occurred */
 	private final Collision<V> collision;
 	
 	// TODO maybe consolidate these objects
-	/** The bounds that was collided into */
+	/** The unmoving bounds that was collided into by {@link #collider} */
 	private final CollidedWith<?, V> collidedWith;
 	
 	/** The material which was collided into */
 	private final Material material;
 	
-	/** The object which collided with the other bounds */
+	/** The object that collided needs to move as a result of the collision */
 	private final Bounds<V> collider;
 	
 	// TODO update docs
@@ -49,7 +49,7 @@ public class CollisionUpdate<V extends ZVector<V>>{
 	 * @return The new position for {@link #collider}
 	 */
 	public V computeNewPos(V updatedPosition){
-		var c = collider.atPositionDimension(updatedPosition).collideDimensions(this.collidedWith.bounds());
+		var c = this.collidedWith.unmoving().collideWithDimensions(this.collider.atPositionDimension(updatedPosition));
 		return c.originalPos().add(c.changePos());
 	}
 	

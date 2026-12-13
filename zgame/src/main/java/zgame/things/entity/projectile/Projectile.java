@@ -121,13 +121,13 @@ public abstract class Projectile<V extends ZVector<V>> extends GameThingState{
 		if(this.isOnHit()) this.removeNext();
 		
 		// Ignore the current thing if the projectile will not hit it, or if the thing should not collide with projectiles
-		if(!this.willHit(collidedWith.bounds(), collidedWith.id()) || (collidedWith.id() != null && collidedWith.id().hasTag(BaseTags.PROJECTILE_NOT_COLLIDE))) return;
-		if(collidedWith.collided() == null) return;
+		if(!this.willHit(collidedWith.unmoving(), collidedWith.id()) || (collidedWith.id() != null && collidedWith.id().hasTag(BaseTags.PROJECTILE_NOT_COLLIDE))) return;
+		if(collidedWith.unmoving() == null) return;
 		
 		// Call the function
 		// TODO test if this is a valid cast, add assumptions made here to the docs
 		// TODO test if collided can just be the bounds object and avoid the extra variable
-		this.getMappedFuncs().func((Class<T>)(collidedWith.collided().getClass()), collidedWith.collided());
+		this.getMappedFuncs().func((Class<T>)(collidedWith.unmoving().getClass()), collidedWith.moving());
 		
 	}
 	

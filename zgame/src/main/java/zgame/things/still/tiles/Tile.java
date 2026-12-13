@@ -34,8 +34,8 @@ public abstract class Tile<V extends ZVector<V>> extends GameThing implements Bo
 	}
 	
 	@Override
-	public Collision<V> collideDimensions(Bounds<V> bounds){
-		return this.asShapedBoundsDimension().collideDimensions(bounds);
+	public Collision<V> collideWithDimensions(Bounds<V> bounds){
+		return this.asShapedBoundsDimension().collideWithDimensions(bounds);
 	}
 	
 	@Override

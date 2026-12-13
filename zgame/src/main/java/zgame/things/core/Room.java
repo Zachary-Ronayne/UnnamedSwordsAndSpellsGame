@@ -150,8 +150,9 @@ public abstract class Room<V extends ZVector<V>> extends GameThing implements Bo
 	 * @return The resulting update
 	 */
 	protected CollisionUpdate<V> computeStaticCollision(Bounds<V> moving, Bounds<V> unmoving, Material unmovingMaterial){
+		// TODO should this method move out of room?
 		var collidedWith = new CollidedWith<>(unmoving);
-		var collision = moving.collideDimensions(this);
+		var collision = unmoving.collideWithDimensions(moving);
 		return new CollisionUpdate<>(collision, moving, collidedWith, unmovingMaterial);
 	}
 	

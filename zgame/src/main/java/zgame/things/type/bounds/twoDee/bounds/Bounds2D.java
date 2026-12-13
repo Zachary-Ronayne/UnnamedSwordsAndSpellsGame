@@ -78,14 +78,15 @@ public interface Bounds2D extends Bounds<V2D>, Shape2D{
 	/** @return A shape representing this bounds */
 	ShapedBounds2D asShapedBounds();
 	
-	default Collision<V2D> collideDimensions(Bounds<V2D> bounds){
-		return this.collide((Bounds2D)bounds);
+	@Override
+	default Collision<V2D> collideWithDimensions(Bounds<V2D> bounds){
+		return this.collideWith((Bounds2D)bounds);
 	}
 	
 	/**
-	 * @param bounds The bounds this object is colliding with
-	 * @return The collision representing how this bounds will need to be moved to no longer be colliding with the given bounds
+	 * @param bounds The bounds that will need to move if it collides with this
+	 * @return The collision representing how bounds will need to be moved to no longer be colliding with this
 	 */
-	Collision2D collide(Bounds2D bounds);
+	Collision2D collideWith(Bounds2D bounds);
 	
 }

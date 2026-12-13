@@ -207,6 +207,7 @@ public abstract class EntityState<V extends ZVector<V>> extends GameThingState<E
 		this.applyCollisions();
 	}
 	
+	// TODO docs
 	private void applyCollisions(){
 		// No collisions, do nothing
 		if(this.collisionUpdates.isEmpty()) return;
