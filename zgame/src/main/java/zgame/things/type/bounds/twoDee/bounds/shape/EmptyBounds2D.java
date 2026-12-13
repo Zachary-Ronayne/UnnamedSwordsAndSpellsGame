@@ -14,10 +14,14 @@ public non-sealed interface EmptyBounds2D extends ShapedBounds2D, EmptyShape2D{
 	// No dimension, all positions are the same
 	@Override
 	default V2D getMinPosition(){
-		return this.getCenterPosition();
+		return this.getReferencePosition();
 	}
 	@Override
 	default V2D getMaxPosition(){
+		return this.getReferencePosition();
+	}
+	@Override
+	default V2D getReferencePosition(){
 		return this.getCenterPosition();
 	}
 	
@@ -41,12 +45,12 @@ public non-sealed interface EmptyBounds2D extends ShapedBounds2D, EmptyShape2D{
 	
 	// No bounds, no collisions
 	@Override
-	default Collision<V2D> collideAtDimensions(V2D currentMinPos, Bounds<V2D> bounds){
-		return new Collision2D(currentMinPos);
+	default Collision<V2D> collideDimensions(Bounds<V2D> bounds){
+		return new Collision2D(this.getReferencePosition());
 	}
 	@Override
-	default Collision2D collideAt(V2D currentMinPos, Bounds2D bounds){
-		return new Collision2D(currentMinPos);
+	default Collision2D collide(Bounds2D bounds){
+		return new Collision2D(this.getReferencePosition());
 	}
 	@Override
 	default Collision2D collideCircle(CircleBounds bounds){

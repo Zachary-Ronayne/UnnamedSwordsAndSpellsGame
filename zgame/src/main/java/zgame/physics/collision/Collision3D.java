@@ -2,6 +2,7 @@ package zgame.physics.collision;
 
 import zgame.core.utils.ZStringUtils;
 import zgame.physics.V3D;
+import zgame.things.type.bounds.threeDee.bounds.Bounds3D;
 
 /** An object containing values for what should happen to an object when it collides with something in 3D */
 public non-sealed class Collision3D extends Collision<V3D>{
@@ -10,10 +11,12 @@ public non-sealed class Collision3D extends Collision<V3D>{
 	private final double wallAngle;
 	
 	// TODO update constructor docs
-	/**
-	 */
 	public Collision3D(double originalX, double originalY, double originalZ){
 		this(originalX, originalY, originalZ, 0, 0, 0, false, false, false, 0);
+	}
+	
+	public Collision3D(Bounds3D original){
+		this(original.getReferencePosition());
 	}
 	
 	public Collision3D(V3D original){

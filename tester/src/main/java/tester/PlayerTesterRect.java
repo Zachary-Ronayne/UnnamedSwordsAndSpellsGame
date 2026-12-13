@@ -24,7 +24,6 @@ public class PlayerTesterRect extends PlayerTester implements RectangleBounds{
 		r.drawRectangle(pos.getX(), pos.getY(), this.getWidth(), this.getHeight());
 	}
 	
-	// TODO is this correct?
 	@Override
 	public V2D getMinPosition(){
 		return this.getStatePosition();

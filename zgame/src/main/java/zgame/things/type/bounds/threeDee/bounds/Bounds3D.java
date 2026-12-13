@@ -116,15 +116,14 @@ public interface Bounds3D extends Bounds<V3D>, Shape3D{
 	ShapedBounds3D asShapedBounds();
 	
 	@Override
-	default Collision<V3D> collideAtDimensions(V3D currentMinPos, Bounds<V3D> bounds){
-		return this.collideAt(currentMinPos, (Bounds3D)bounds);
+	default Collision<V3D> collideDimensions(Bounds<V3D> bounds){
+		return this.collide((Bounds3D)bounds);
 	}
 	
 	/**
-	 * @param currentMinPos The min position that this bounds should be considered in for this computation
 	 * @param bounds The bounds this object is colliding with
 	 * @return The collision representing how this bounds will need to be moved to no longer be colliding with the given bounds
 	 */
-	Collision3D collideAt(V3D currentMinPos, Bounds3D bounds);
+	Collision3D collide(Bounds3D bounds);
 	
 }

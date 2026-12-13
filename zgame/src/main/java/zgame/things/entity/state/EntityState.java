@@ -15,7 +15,7 @@ import java.util.*;
  *
  * @param <V> The type of vector that this state uses
  */
-public abstract class EntityState<V extends ZVector<V>> extends GameThingState{
+public abstract class EntityState<V extends ZVector<V>> extends GameThingState<EntityState<V>>{
 	
 	/** The string used to identify the force of gravity in {@link #forces} */
 	public static final String FORCE_GRAVITY = "gravity";
@@ -141,11 +141,13 @@ public abstract class EntityState<V extends ZVector<V>> extends GameThingState{
 	 */
 	public void initPosition(V pos){
 		this.position = pos;
-	}
+	};
 	
 	// TODO make sure this gets called as a part of copyState from GameThingState
 	// TODO is passing in the previous state needed? Where should it be used that it isn't being used?
-	public void applyState(EntityState<V> updated){
+	
+	@Override
+	public void copyState(EntityState<V> updated){
 		// First update position based on velocity
 		var newPos = updated.position.add(this.velocity);
 		

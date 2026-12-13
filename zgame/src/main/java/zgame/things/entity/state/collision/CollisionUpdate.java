@@ -45,11 +45,11 @@ public class CollisionUpdate<V extends ZVector<V>>{
 	
 	/**
 	 * Compute the new position that {@link #collider} should be at after this collision is applied to the given position
-	 * @param updatedPosition The position that {@link #collider} should be considered at
+	 * @param updatedPosition The bounds representing the position that {@link #collider} should be considered at
 	 * @return The new position for {@link #collider}
 	 */
 	public V computeNewPos(V updatedPosition){
-		var c = collider.collideAtDimensions(updatedPosition, this.collidedWith.bounds());
+		var c = collider.atPositionDimension(updatedPosition).collideDimensions(this.collidedWith.bounds());
 		return c.originalPos().add(c.changePos());
 	}
 	

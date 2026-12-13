@@ -28,8 +28,6 @@ import java.nio.FloatBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-// TODO next, fix collision issues preventing a player from sitting still
-
 /**
  * A class that handles OpenGL operations related to drawing objects.
  * Use the singleton of this class from Game and call draw methods to draw to this Renderer,

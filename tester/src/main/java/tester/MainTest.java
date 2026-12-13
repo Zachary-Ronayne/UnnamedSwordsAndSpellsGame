@@ -201,9 +201,9 @@ public class MainTest extends Game{
 	}
 	
 	public static void reset(){
-		testerGame.setCurrentState(new TesterGameState());
+//		testerGame.setCurrentState(new TesterGameState());
 //		testerGame.setCurrentState(new TesterMenuState());
-//		testerGame.setCurrentState(new GameEngineState());
+		testerGame.setCurrentState(new GameEngineState());
 		
 		playerX = 200;
 		playerY = 500;

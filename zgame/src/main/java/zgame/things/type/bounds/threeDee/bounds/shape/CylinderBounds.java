@@ -10,6 +10,11 @@ import zgame.things.type.bounds.threeDee.shape.CylinderShape;
 public non-sealed interface CylinderBounds extends ShapedBounds3D, CylinderShape{
 	
 	@Override
+	default V3D getReferencePosition(){
+		return this.getBottomCenter();
+	}
+	
+	@Override
 	default V3D getCenterPosition(){
 		return this.getBottomCenter().add(new V3D(0, this.getHeight() * 0.5, 0));
 	}

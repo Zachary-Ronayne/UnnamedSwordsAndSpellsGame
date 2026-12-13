@@ -157,8 +157,13 @@ public class Tile3D extends Tile<V3D> implements Bounds3D, CollisionFaces{
 	}
 	
 	@Override
-	public V3D getMinPosition(){
+	public V3D getReferencePosition(){
 		return this.minPos;
+	}
+	
+	@Override
+	public V3D getMinPosition(){
+		return this.getReferencePosition();
 	}
 	
 	@Override
@@ -198,7 +203,7 @@ public class Tile3D extends Tile<V3D> implements Bounds3D, CollisionFaces{
 	}
 	
 	@Override
-	public Collision3D collideAt(V3D currentMinPos, Bounds3D bounds){
-		return (Collision3D)this.collideAtDimensions(currentMinPos, bounds);
+	public Collision3D collide(Bounds3D bounds){
+		return (Collision3D)this.collideDimensions(bounds);
 	}
 }

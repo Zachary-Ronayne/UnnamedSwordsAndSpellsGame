@@ -2,6 +2,7 @@ package zgame.physics.collision;
 
 import zgame.core.utils.ZStringUtils;
 import zgame.physics.V2D;
+import zgame.things.type.bounds.twoDee.bounds.Bounds2D;
 
 /** An object containing values for what should happen to an object when it collides with something in 2D */
 public non-sealed class Collision2D extends Collision<V2D>{
@@ -12,6 +13,10 @@ public non-sealed class Collision2D extends Collision<V2D>{
 	private final boolean right;
 	
 	// TODO update constructor docs
+	
+	public Collision2D(Bounds2D original){
+		this(original.getReferencePosition());
+	}
 	
 	/**
 	 * Create a new {@link Collision2D} with the given amount of movement, where no walls were collided with

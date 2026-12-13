@@ -243,8 +243,13 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 	}
 	
 	@Override
+	public V2D getReferencePosition(){
+		return V2D.EMPTY;
+	}
+	
+	@Override
 	public V2D getMinPosition(){
-		return new V2D();
+		return this.getReferencePosition();
 	}
 	
 	@Override
@@ -467,8 +472,12 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 		return false;
 	}
 	
+	/*
+	 TODO next, make this collide method "collideWith", and instead of this.collide(b) meaning this moves and b stays still, reverse it,
+	  this.collideWith(b) means this doesn't move, and b moves based on how the collideWith implementation of this decides it should be moved
+	 */
 	@Override
-	public Collision2D collideAt(V2D currentMinPos, Bounds2D bounds){
+	public Collision2D collide(Bounds2D bounds){
 		var bMinPos = bounds.getMinPosition();
 		var bMaxPos = bounds.getMaxPosition();
 		
@@ -508,7 +517,8 @@ public class Room2D extends Room<V2D> implements Bounds2D{
 		
 		// Final collision from all walls
 		var newMinPos = new V2D(newX, newY);
-		return new Collision2D(currentMinPos, newMinPos.add(currentMinPos.inverse()), left, right, ceiling, floor);
+		var currentRefPos = this.getReferencePosition();
+		return new Collision2D(currentRefPos, newMinPos.add(currentRefPos.inverse()), left, right, ceiling, floor);
 	}
 	
 	// TODO does it make sense to return a rectangle bounds? May need to make another shape that's an "inverse" rectangle, i.e. only colliding on the inside

@@ -10,6 +10,11 @@ import zgame.things.type.bounds.twoDee.shape.RectangleShape;
 public non-sealed interface RectangleBounds extends ShapedBounds2D, RectangleShape{
 	
 	@Override
+	default V2D getReferencePosition(){
+		return this.getMinPosition();
+	}
+	
+	@Override
 	default V2D getMaxPosition(){
 		return this.getMinPosition().add(this.getDimensions());
 	}

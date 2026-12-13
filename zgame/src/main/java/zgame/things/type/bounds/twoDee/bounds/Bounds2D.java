@@ -78,16 +78,14 @@ public interface Bounds2D extends Bounds<V2D>, Shape2D{
 	/** @return A shape representing this bounds */
 	ShapedBounds2D asShapedBounds();
 	
-	@Override
-	default Collision<V2D> collideAtDimensions(V2D currentMinPos, Bounds<V2D> bounds){
-		return this.collideAt(currentMinPos, (Bounds2D)bounds);
+	default Collision<V2D> collideDimensions(Bounds<V2D> bounds){
+		return this.collide((Bounds2D)bounds);
 	}
 	
 	/**
-	 * @param currentMinPos The min position that this bounds should be considered in for this computation
 	 * @param bounds The bounds this object is colliding with
 	 * @return The collision representing how this bounds will need to be moved to no longer be colliding with the given bounds
 	 */
-	Collision2D collideAt(V2D currentMinPos, Bounds2D bounds);
+	Collision2D collide(Bounds2D bounds);
 	
 }

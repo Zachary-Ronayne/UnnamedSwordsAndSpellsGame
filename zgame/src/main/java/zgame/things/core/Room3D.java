@@ -104,6 +104,11 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	
 	// TODO probably do some of this logical implementation in a rectangular bounds interface, allowing this class to only need to implement position and dimensions
 	@Override
+	public V3D getReferencePosition(){
+		return V3D.EMPTY;
+	}
+	
+	@Override
 	public V3D getMinPosition(){
 		return new V3D(-this.boundarySizes[EAST.i()], -this.boundarySizes[DOWN.i()], -this.boundarySizes[SOUTH.i()]);
 	}
@@ -115,7 +120,7 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	
 	@Override
 	public V3D getCenterPosition(){
-		return V3D.EMPTY;
+		return this.getReferencePosition();
 	}
 	
 	@Override
@@ -684,7 +689,7 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 	}
 	
 	@Override
-	public Collision3D collideAt(V3D currentMinPos, Bounds3D bounds){
+	public Collision3D collide(Bounds3D bounds){
 		var bMinPos = bounds.getMinPosition();
 		var bMaxPos = bounds.getMaxPosition();
 		
@@ -740,7 +745,8 @@ public class Room3D extends Room<V3D> implements Bounds3D{
 		
 		// Final collision from all walls
 		var newMinPos = new V3D(newX, newY, newZ);
-		return new Collision3D(currentMinPos, newMinPos.add(currentMinPos.inverse()), wall, ceiling, floor, wallAngle);
+		var currentRefPos = this.getReferencePosition();
+		return new Collision3D(currentRefPos, newMinPos.add(currentRefPos.inverse()), wall, ceiling, floor, wallAngle);
 	}
 	
 	// TODO does it make sense to return a rectangle bounds? May need to make another shape that's an "inverse" rectangle, i.e. only colliding on the inside

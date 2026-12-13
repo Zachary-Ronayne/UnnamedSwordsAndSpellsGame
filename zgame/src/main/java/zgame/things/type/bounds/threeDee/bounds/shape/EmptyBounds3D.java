@@ -12,17 +12,22 @@ import zgame.things.type.bounds.threeDee.shape.EmptyShape3D;
 public non-sealed interface EmptyBounds3D extends ShapedBounds3D, EmptyShape3D{
 	
 	// No dimension, all positions are the same
+	
+	@Override
+	default V3D getReferencePosition(){
+		return this.getCenterPosition();
+	}
 	@Override
 	default V3D getMinPosition(){
-		return this.getCenterPosition();
+		return this.getReferencePosition();
 	}
 	@Override
 	default V3D getMaxPosition(){
-		return this.getCenterPosition();
+		return this.getReferencePosition();
 	}
 	@Override
 	default V3D getBottomCenter(){
-		return this.getCenterPosition();
+		return this.getReferencePosition();
 	}
 	
 	// Mo bounds, no intersection with anything
@@ -58,13 +63,13 @@ public non-sealed interface EmptyBounds3D extends ShapedBounds3D, EmptyShape3D{
 	
 	// No bounds, no collisions
 	@Override
-	default Collision<V3D> collideAtDimensions(V3D currentMinPos, Bounds<V3D> bounds){
-		return new Collision3D(currentMinPos);
+	default Collision<V3D> collideDimensions(Bounds<V3D> bounds){
+		return new Collision3D(this.getReferencePosition());
 	}
 	
 	@Override
-	default Collision3D collideAt(V3D currentMinPos, Bounds3D bounds){
-		return new Collision3D(currentMinPos);
+	default Collision3D collide(Bounds3D bounds){
+		return new Collision3D(this);
 	}
 	
 	@Override

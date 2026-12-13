@@ -17,8 +17,8 @@ import zgame.things.type.bounds.Bounds;
 public record CollidedWith<T, V extends ZVector<V>>(T collided, Bounds<V> bounds, Uuidable id){
 	
 	/**
-	 * An object where only a generic bounds was interacted with
-	 * @param bounds The bounds collided
+	 * An object where a generic bounds was interacted with
+	 * @param bounds The bounds of the thing collided into
 	 */
 	public CollidedWith(Bounds<V> bounds){
 		this(null, bounds, null);

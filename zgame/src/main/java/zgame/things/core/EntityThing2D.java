@@ -8,7 +8,7 @@ import zgame.physics.V2D;
 import zgame.physics.ZVector;
 import zgame.things.entity.state.EntityState;
 import zgame.things.entity.state.collision.CollisionUpdate;
-import zgame.things.entity.state.vector.EntityState2D;
+import zgame.things.entity.state.EntityState2D;
 import zgame.things.type.bounds.twoDee.bounds.Bounds2D;
 
 /**
@@ -110,7 +110,9 @@ public abstract class EntityThing2D extends EntityThing<V2D> implements Bounds2D
 	
 	@Override
 	public boolean shouldRender(Renderer r){
-		return Game.get().getWindow().gameBoundsInScreen(this.getRectBounds());
+		// TODO implement properly, for now always rendering
+//		return Game.get().getWindow().gameBoundsInScreen(this.getRectBounds());
+		return true;
 	}
 	
 	/**

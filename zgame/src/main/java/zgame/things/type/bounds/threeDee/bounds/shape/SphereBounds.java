@@ -8,6 +8,11 @@ import zgame.things.type.bounds.threeDee.shape.SphereShape;
 public non-sealed interface SphereBounds extends ShapedBounds3D, SphereShape{
 	
 	@Override
+	default V3D getReferencePosition(){
+		return this.getCenterPosition();
+	}
+	
+	@Override
 	default V3D getMinPosition(){
 		return this.getCenterPosition().add(this.getDimensions().scale(-.5));
 	}

@@ -1,8 +1,7 @@
-package zgame.things.entity.state.vector;
+package zgame.things.entity.state;
 
 import zgame.physics.V2D;
 import zgame.things.core.EntityThing2D;
-import zgame.things.entity.state.EntityState;
 
 public class EntityState2D extends EntityState<V2D>{
 	

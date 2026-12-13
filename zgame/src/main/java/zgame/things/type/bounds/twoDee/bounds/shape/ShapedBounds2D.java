@@ -31,10 +31,10 @@ public sealed interface ShapedBounds2D extends Bounds2D, ShapedBounds<V2D> permi
 	}
 	
 	@Override
-	default Collision2D collideAt(V2D currentMinPos, Bounds2D bounds){
+	default Collision2D collide(Bounds2D bounds){
 		return switch(bounds.asShapedBounds()){
 			// No bounds, no intersection
-			case EmptyBounds2D ignore -> new Collision2D(this.getMinPosition());
+			case EmptyBounds2D ignore -> new Collision2D(this.getReferencePosition());
 			// Otherwise, use the shape
 			case CircleBounds c -> this.collideCircle(c);
 			case RectangleBounds r -> this.collideRect(r);

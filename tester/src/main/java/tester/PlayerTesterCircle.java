@@ -33,7 +33,6 @@ public class PlayerTesterCircle extends PlayerTester implements CircleBounds{
 	
 	@Override
 	public V2D getCenterPosition(){
-		// TODO make this make sense with the state system and how it uses position
 		return this.getStatePosition();
 	}
 }

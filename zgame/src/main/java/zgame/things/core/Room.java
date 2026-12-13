@@ -151,7 +151,7 @@ public abstract class Room<V extends ZVector<V>> extends GameThing implements Bo
 	 */
 	protected CollisionUpdate<V> computeStaticCollision(Bounds<V> moving, Bounds<V> unmoving, Material unmovingMaterial){
 		var collidedWith = new CollidedWith<>(unmoving);
-		var collision = moving.collideAtDimensions(moving.getMinPosition(), this);
+		var collision = moving.collideDimensions(this);
 		return new CollisionUpdate<>(collision, moving, collidedWith, unmovingMaterial);
 	}
 	
@@ -287,7 +287,7 @@ public abstract class Room<V extends ZVector<V>> extends GameThing implements Bo
 		for(var thing : this.thingsToRemove) this.tickRemoveThing(thing);
 		this.thingsToRemove.clear();
 		
-		// TODO consider consolidating this to the current and next state system
+		// TODO consolidate this to the current and next state system
 		// Run any functions which need to happen
 		for(int i = 0; i < this.nextTickFuncs.size(); i++) this.nextTickFuncs.get(i).run();
 		this.nextTickFuncs.clear();

@@ -4,7 +4,6 @@ import zgame.physics.V3D;
 import zgame.physics.collision.threeDee.CollisionFaces;
 import zgame.things.type.bounds.threeDee.bounds.shape.RectPrismBounds;
 import zgame.things.type.bounds.threeDee.bounds.shape.ShapedBounds3D;
-import zgame.world.Direction3D;
 
 /** An axis aligned rectangular prism with no position */
 public interface RectPrismShape extends Shape3D{
